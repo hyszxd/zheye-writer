@@ -1,0 +1,55 @@
+.lt-head,.lt-bottom,.lt-option,.lt-directions button,.lt-picto,.lt-info,.lt-manual,.lt-time,.lt-digits,.lt-review aside>div{display:flex;align-items:center;gap:10px}
+.lt-head svg,.lt-bottom svg,.lt-info svg,.lt-picto,.lt-time,.lt-center>svg,.lt-link{color:var(--accent)}
+.lt-head strong,.lt-title,.lt-review b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.lt-head span,.lt-tip,.lt-bottom,.lt-warn,.lt-option,.lt-pair p,.lt-question,.lt-center p{color:var(--sub);font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.lt-tip,.lt-warn{margin:10px 0}
+.lt-warn{color:var(--danger)}
+.lt-head .lt-time{color:var(--accent);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.lt-bottom{color:var(--muted);font-size:12px;gap:6px}
+.lt-directions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.lt-directions button{position:relative;padding:24px 18px;justify-content:flex-start;gap:15px;border:1px solid var(--line);border-radius:11px;text-align:left;min-width:0;color:var(--accent)}
+.lt-directions button:first-child{background:var(--tint);border-color:color-mix(in srgb,var(--line) 52%,var(--accent))}
+.lt-directions button:enabled:hover{border-color:var(--accent);box-shadow:0 3px 10px #133d300c}
+.lt-directions button span:last-child{min-width:0;font-size:16px}
+.lt-directions button small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lt-options summary{cursor:pointer;font-size:13px;color:var(--sub);padding:4px 0 7px}
+.lt-options summary:hover{color:var(--accent)}
+.lt-picto{gap:4px;border-radius:10px;padding:10px;background:var(--soft)}
+.lt-directions button small,.lt-review small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.lt-option{justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.lt-option label{width:92px;flex:none}
+.lt-option .select{flex:1;min-width:0}
+.lt-info{align-items:flex-start;background:var(--soft);margin-top:12px;padding:12px 15px;border-radius:10px;font-size:13px;line-height:1.8;color:var(--sub)}
+.lt-info svg{margin-top:3px}
+.lt-pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;padding:20px 7px 6px}
+.lt-pair img{display:block;width:clamp(215px,32vh,276px);aspect-ratio:1;border-radius:12px;box-shadow:0 0 0 1px var(--line);image-rendering:pixelated}
+.lt-pair p{margin:10px 0}
+.lt-pair h3,.lt-center h3{font:700 21px/1.45 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+.lt-title{font-size:14px;color:var(--accent);margin:8px 0}
+.lt-link{font-size:13px;padding:5px 0}
+.lt-link:hover{text-decoration:underline}
+.lt-manual{margin-top:5px;gap:3px}
+.lt-manual input{flex:1;padding:9px 11px;border-radius:7px;min-width:0;background:var(--soft);border:1px solid var(--line);font-family:monospace}
+.lt-center{padding:28px 48px;text-align:center}
+.lt-center h3{margin:12px auto}
+.lt-center p{max-width:450px;margin:auto}
+.lt-digits{justify-content:center;margin:24px 0;font:600 32px/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--accent)}
+.lt-digits span{width:50px;line-height:62px;border-radius:10px;background:var(--tint);user-select:text}
+.lt-digits span:nth-child(3){margin-right:10px}
+.lt-review{display:grid;grid-template-columns:minmax(185px,24%) minmax(0,1fr);gap:16px;height:clamp(205px,calc(84vh - 292px),535px)}
+.lt-review>section,.lt-review>aside{min-width:0;min-height:0}
+.lt-review>aside{overflow:auto}
+.lt-review aside>div{border-radius:9px;margin:2px 0;gap:8px;padding:0 10px;min-width:0}
+.lt-review aside>div:hover,.lt-review aside>div.selected{color:var(--accent);background:var(--tint)}
+.lt-review aside button{display:block;text-align:left;min-width:0;flex:1;padding:10px 0;font-size:13px}
+.lt-review input[type=checkbox]{flex:none}
+.lt-review article{overflow:auto;overflow-wrap:anywhere;padding:18px 24px;background:var(--soft);border-radius:10px;font:500 16px/1.9 var(--serif);white-space:pre-wrap}
+.lt-review article p{margin:15px 0}
+@media(max-height:700px){
+  .lt-pair{padding:10px 4px 2px;gap:22px}
+  .lt-pair p{margin:4px 0}
+  .lt-center{padding:12px 34px}
+  .lt-directions{margin:10px 0}
+  .lt-directions button{padding:11px 13px}
+  .lt-option{padding:7px 0}
+}

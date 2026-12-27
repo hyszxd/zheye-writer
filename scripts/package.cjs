@@ -11,7 +11,7 @@ async function build(){
     dir:process.cwd(),name:'折页行舟', executableName:'折页行舟',icon:path.resolve('assets/logo.ico'),
     platform:'win32',arch:'x64',out:'out',overwrite:true,asar:true, prune:true,
     electronVersion:require('electron/package.json').version,
-    ignore:[/^\/(?:src\/ui|scripts|tests|\.check|\.git|out|发行版|预览)(?:\/|$)/,/^\/(?:vite.config.mjs|index.html|package-lock.json|.*\.md|.*\.zip|.*\.txt)$/],
+    ignore:[/^\/node_modules\/(?:qrcode\/node_modules\/)?pngjs\/(?:browser\.js|coverage)(?:\/|$)/,/^\/(?:android|src\/ui|scripts|tests|\.check|\.git|out|发行版|预览)(?:\/|$)/,/^\/(?:vite.config.mjs|index.html|package-lock.json|.*\.md|.*\.zip|.*\.txt)$/],
     win32metadata:{ProductName:'折页行舟',FileDescription:'折页行舟 · 小说创作',CompanyName:'Zheye'}
   })
   fs.copyFileSync('使用说明.txt',path.join(result[0],'使用说明.txt'))

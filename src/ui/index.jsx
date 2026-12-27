@@ -6,6 +6,8 @@ import {ctx,useApp,day,newBook,defaults,active,current,Dialog,Icon,fontOptions} 
 import {Shelf,SettingsDialog,ExportDialog,NewChapter,SearchDialog} from './dialogs'
 import {Variants} from './Variants'
 import {Versions} from './Versions'
+import {LockedReader,UnlockReading} from './LockedReader'
+import {LockKeyhole} from 'lucide-react'
 import {Catalog,Editor,Outline} from './editor'
 import {Notes,Stats} from './Extras'
 import Assistant from './assistant'
@@ -17,6 +19,8 @@ import {Milestone,ScanText} from 'lucide-react'
 import './style.css'
 import './panels.css'
 import './workspace.css'
+import {LocalTransfer} from './LocalTransfer'
+import {Smartphone} from 'lucide-react'
 import {CloudBadge} from './CloudSettings'
 import {ManuscriptBadge,useManuscriptLink} from './ManuscriptLink.jsx'
 import {ToolsDialog,useReader,WorkStatus} from './Tools'
@@ -24,7 +28,7 @@ import {LayoutGrid} from 'lucide-react'
 const api=window.zheye
 const views=[['write','写作',BookOpenText],['outline','大纲',Network],['notes','设定',NotebookPen],['timeline','时序',Milestone],['proof','校对',ScanText],['stats','统计',ChartNoAxesColumn]]
 function Bar({saved,save,maximized}){
-  const {book,modal,isFocus,setFocus,prefs,flushLocal,toast}=useApp()
+  const {book,modal,isFocus,setFocus,prefs,flushLocal,toast,locked}=useApp()
   const trayOnClose=prefs.closeAction==='minimize'
   async function closeWindow(){
     try{
@@ -36,16 +40,18 @@ function Bar({saved,save,maximized}){
     }catch(e){toast(e.message)}
   }
   return <header className="topbar">
+    {locked?<><strong className="lr-brand"><LockKeyhole size={17}/>锁定阅读</strong><i className="sep"/><span className="lr-book-cut">{book.title}</span></>:<>
     {isFocus?<button className="txt" onClick={()=>setFocus(false)}><Minimize2 size={16}/>退出专注</button>:<span className="brand">折页行舟</span>}
     <i className="sep"/>
     <button className="bookName" title="切换作品 · 我的书架" onClick={()=>modal(<Shelf/>)}><LibraryBig size={18}/><strong>{book.title}</strong><ChevronDown size={15}/></button>
-    <WorkStatus/>
+    <WorkStatus/></>}
     <button onClick={save} className={'saveState '+(saved==='error'?'danger':'')} title="立即保存  Ctrl+S">
       {saved==='error'?<><AlertCircle size={15}/>保存失败 · 重试</>:saved==='saved'?<><CheckCheck size={17}/>已自动保存</>:<><LoaderCircle className="spin" size={14}/>保存中</>}
     </button>
-    <ManuscriptBadge/>
+    {!locked&&<><ManuscriptBadge/>
+    <Icon icon={Smartphone} label="手机互传" onClick={()=>modal(<LocalTransfer/>)}/>
     <CloudBadge open={()=>modal(<SettingsDialog tab="cloud"/>)}/>
-    <button className="btn exportBtn" onClick={()=>modal(<ExportDialog/>)}><FileOutput size={16}/>导出</button>
+    <button className="btn exportBtn" onClick={()=>modal(<ExportDialog/>)}><FileOutput size={16}/>导出</button></>}
     <i className="sep"/>
     <div className="windowBtns">
       <Icon icon={Minus} label="最小化" onClick={()=>api.windowOp('minimize')}/>
@@ -100,10 +106,11 @@ function App({boot:initial}){
   const editor=useRef(),pendingJump=useRef(),command=useRef()
   const prefs={...defaults,...state.prefs}
   const book=active(state),ch=current(book)
+  const locked=!!prefs.lockedReading,entering=useRef(false)
   const toast=useCallback(s=>{setNotice(s);clearTimeout(timer.current);timer.current=setTimeout(()=>setNotice(''),3500)},[])
   const confirm=(title,msg,fn)=>modal(<Dialog title={title} footer={<><button className="btn" onClick={()=>modal(null)}>取消</button><button className="btn primary" onClick={()=>{modal(null);fn()}}>确认</button></>}><p className="explain">{msg}</p></Dialog>)
   const writingFile=useRef(false),queued=useRef(false),showSave=useRef(false),backupIssue=useRef('')
-  const manuscript=useManuscriptLink({stateRef,last,setState,writingFile,toast,popup,editor,enabled:boot.manuscriptEnabled})
+  const manuscript=useManuscriptLink({stateRef,last,setState,writingFile,toast,popup:popup||locked,editor,enabled:boot.manuscriptEnabled})
   const save=useCallback(async(show=false)=>{
     clearTimeout(auto.current)
     showSave.current||=show
@@ -160,6 +167,19 @@ function App({boot:initial}){
   const openExchange=()=>modal(<Exchange/>)
   const showSide=tab=>{setRight(true);setFocus(false);setView('write');window.dispatchEvent(new CustomEvent('show-side',{detail:tab}))}
   const runAI=action=>{setRight(true);setFocus(false);window.dispatchEvent(new CustomEvent('ai-action',{detail:action}))}
+  async function lockReading(){
+    const start=editor.current
+    if(locked||popup||!start||entering.current)return
+    if(start.view.composing){toast('请先完成输入法选字，再锁定阅读');return}
+    entering.current=true
+    try{
+      if(!await flushLocal()){toast('请先保存当前稿件，再进入锁定阅读。');return}
+      if(start!==editor.current||document.querySelector('dialog[open]'))return
+      reader.stop()
+      setting({lockedReading:true})
+    }finally{entering.current=false}
+  }
+  const askUnlock=()=>modal(<UnlockReading unlock={()=>{reader.stop();setting({lockedReading:false})}}/>)
   command.current=e=>{
     const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey
     if(ctrl&&key==='s'){e.preventDefault();save(true);return}
@@ -169,6 +189,17 @@ function App({boot:initial}){
       if(!e.repeat)api.windowOp('close')
       return
     }
+    if(locked){
+      if(key==='escape'||key==='f10'){
+        e.preventDefault();if(!e.repeat)askUnlock()
+      }else if(key==='f9'){
+        e.preventDefault();if(!e.repeat){if(reader.status)reader.stop();else reader.start('chapter')}
+      }else if((ctrl&&!['c','a'].includes(key))||['f8','f11','backspace','delete'].includes(key)){
+        e.preventDefault();e.stopPropagation()
+      }
+      return
+    }
+    if(key==='f10'&&view==='write'){e.preventDefault();if(!e.repeat)lockReading();return}
     if(key==='escape'&&isFocus){setFocus(false);return}
     if(key==='d'&&ctrl&&view==='write'){e.preventDefault();modal(<Variants/>);return}
     if(key==='f9'){e.preventDefault();reader.status?reader.stop():reader.start(view==='write'&&selection.text?'selection':'chapter');return}
@@ -202,14 +233,15 @@ function App({boot:initial}){
     last.current=stateRef.current=value
     setState(value);setSaved('saved')
   }
-  const value={reader,refreshAI,refreshLocations,flushLocal,commitLibrary,cloud,manuscript,connections:boot.connections,activeConnection:boot.activeConnection,models:boot.models,openExchange,showSide,state,book,ch,prefs,edit,setting,modal,toast,confirm,view,navigate,isFocus,setFocus,left,setLeft,right,setRight,
+  const value={locked,lockReading,askUnlock,reader,refreshAI,refreshLocations,flushLocal,commitLibrary,cloud,manuscript,connections:boot.connections,activeConnection:boot.activeConnection,models:boot.models,openExchange,showSide,state,book,ch,prefs,edit,setting,modal,toast,confirm,view,navigate,isFocus,setFocus,left,setLeft,right,setRight,
     editor,selection,setSelection,pendingJump,go,hasKey,setKey,boot,today,runAI}
-  const writing=view==='write',font=fontOptions.find(f=>f[0]===prefs.font)||fontOptions[0]
+  const writing=view==='write'&&!locked,font=fontOptions.find(f=>f[0]===prefs.font)||fontOptions[0]
   return <ctx.Provider value={value}><div className={'app '+(prefs.dark?'dark ':prefs.paper==='cream'?'cream ':prefs.paper==='green'?'green ':'')+(isFocus?'focused':'')} style={{'--font':font[2],'--size':prefs.size+'px','--leading':prefs.leading}}>
-    {!isFocus&&<Nav/>}
+    {!locked&&!isFocus&&<Nav/>}
     <div className="desk">
       <Bar saved={saved} save={()=>save(true)} maximized={maximized}/>
       <div className="body">
+        {locked&&<LockedReader/>}
         {writing&&left&&!isFocus&&<Catalog/>}
         {writing&&<Editor key={ch.id}/>}
         {view==='outline'&&<Outline/>}

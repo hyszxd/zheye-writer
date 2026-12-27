@@ -1,5 +1,6 @@
 const {contextBridge,ipcRenderer:ipc}=require('electron')
 const methods = [
+  'lanAdapters','lanStart','lanStatus','lanApprove','lanTake','lanStop',
   'manuscriptCheck',
   'aiStatus','aiSave','aiSelect','aiRemove','aiModels','aiCheck',
   'locationStatus','locationPick','locationApply','locationOpen','locationClearCache','locationRecover',
@@ -11,7 +12,7 @@ const api = Object.fromEntries(methods.map(name=>[name, async (...args)=>{
   return result.data
 }]))
 api.flush = (data)=>ipc.sendSync('flush',data)
-for(const evt of ['delta','maximize','cloudUpdate']){
+for(const evt of ['delta','maximize','cloudUpdate','lanUpdate']){
   api[evt]=handler=>{
     const fn=(_,value)=>handler(value)
     ipc.on(evt,fn)

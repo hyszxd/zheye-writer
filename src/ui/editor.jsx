@@ -111,7 +111,7 @@ function Typography(){
   </Menu>
 }
 export function Editor(){
-  const {ch,book,editor,edit,prefs,selection,setSelection,modal,left,setLeft,right,setRight,isFocus,setFocus,go,pendingJump,runAI,showSide}=useApp()
+  const {ch,book,editor,edit,prefs,selection,setSelection,modal,left,setLeft,right,setRight,isFocus,setFocus,go,pendingJump,runAI,showSide,lockReading}=useApp()
   const mount=useRef(),latest=useRef(),syncing=useRef(false)
   latest.current={prefs,ch}
   const {index:step,steps}=getTrack(ch)
@@ -205,6 +205,7 @@ export function Editor(){
       <Icon label="重做  Ctrl+Y" icon={Redo2} disabled={step>=steps.length} onClick={()=>back(1)}/>
       <i className="sep"/><Typography/>
       <div className="spacer"/>
+      <button className="lr-enter" aria-label="锁定阅读" title="锁定阅读  F10" onClick={lockReading}><BookOpen size={17}/><span>锁定阅读</span></button>
       <Icon label="试写分支  Ctrl+D" icon={GitBranch} onClick={()=>modal(<Variants/>)}/>
       <Icon label="查找替换  Ctrl+H" icon={Search} onClick={()=>modal(<SearchDialog replacing/>)}/>
       <button className="txt histOpen" title="改动历史与版本比对  Ctrl+Shift+H" onClick={()=>modal(<Versions/>)}><History size={17}/><span className="toolName">历史</span></button>

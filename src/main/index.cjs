@@ -4,6 +4,7 @@ const path=require('node:path')
 const fs=require('node:fs')
 const {fileURLToPath}=require('node:url')
 const {createLocations}=require('./locations.cjs')
+const {createLan}=require('./lan.cjs')
 const {createCloud}=require('./cloud.cjs')
 const {decode,parseManuscript,exportManuscript}=require('./manuscript.cjs')
 const {createConnections}=require('./connections.cjs')
@@ -13,7 +14,7 @@ if(!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData',path.join
 const profile=app.getPath('userData')
 const {scanLink}=require('./manuscript-link.cjs')
 const page=path.join(__dirname,'../../dist/index.html')
-let win,controller,cloud,connections,loaded=false
+let win,controller,cloud,connections,lan,loaded=false
 const locations=createLocations({app,dialog,shell,session,handle,window:()=>win,cloudFolder:()=>cloud?.folder()||''})
 function trusted(event){
   return event.sender===win?.webContents && event.senderFrame===win.webContents.mainFrame &&
@@ -177,11 +178,19 @@ function show(){
   cloud=createCloud({dir:profile,safeStorage,handle,dialog,window:()=>win,locations,notify:status=>{
     if(win&&!win.isDestroyed())win.webContents.send('cloudUpdate',status)
   }})
+  lan=createLan({handle,notify:state=>{
+    if(win&&!win.isDestroyed()&&!win.webContents.isDestroyed())win.webContents.send('lanUpdate',state)
+  }})
   Menu.setApplicationMenu(null)
   const {width,height}=require('electron').screen.getPrimaryDisplay().workAreaSize
   win=new BrowserWindow({width:Math.min(1500,width),height:Math.min(960,height),minWidth:960,minHeight:620,frame:false,show:false,
     icon:path.join(__dirname,'../../assets/logo.png'),backgroundColor:'#fafbf9',title:'折页行舟',
     webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false,spellcheck:false}})
+  // Pairing is foreground-only. Closing, hiding or reloading the UI revokes the session.
+  win.on('hide',()=>lan.close())
+  win.on('minimize',()=>lan.close())
+  win.webContents.on('render-process-gone',()=>lan.close())
+  win.webContents.on('did-start-loading',()=>lan.close())
   win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
   win.webContents.on('will-navigate',e=>e.preventDefault())
   win.webContents.session.setPermissionRequestHandler((wc,permission,callback)=>callback(false))
@@ -202,7 +211,7 @@ function show(){
   win.on('closed',()=>{
     const icon=win.zheyeTray?.icon
     if(icon&&!icon.isDestroyed())icon.destroy()
-    controller?.abort();cloud.close();win=null
+    controller?.abort();lan.close();cloud.close();win=null
   })
   ensureTray()
   win.loadFile(page)

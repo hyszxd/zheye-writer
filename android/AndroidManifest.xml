@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="cn.zheye.writer" android:versionCode="1" android:versionName="1.0.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+    <!-- Only a user-initiated, certificate-pinned LAN transfer uses sockets. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+    <application android:label="折页行舟" android:icon="@drawable/ic_launcher"
+        android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:fullBackupContent="false" android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:hardwareAccelerated="true" android:supportsRtl="true">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="screenSize|smallestScreenSize|orientation|screenLayout|keyboardHidden|keyboard|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".ScanActivity" android:exported="false"
+            android:screenOrientation="portrait" android:excludeFromRecents="true"/>
+        <provider android:name=".ShareProvider" android:authorities="cn.zheye.writer.share"
+            android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>

@@ -7,6 +7,8 @@ import {Versions} from './Versions'
 import {Boards} from './Boards'
 import {Variants} from './Variants'
 import {GitBranch} from 'lucide-react'
+import {Smartphone} from 'lucide-react'
+import {LocalTransfer} from './LocalTransfer'
 import {Project} from './Project'
 
 export function useReader(ch,prefs,selection,toast){
@@ -142,6 +144,7 @@ export function ToolsDialog(){
   const open=el=>()=>modal(el)
   const actions=[
     ['试写分支','Ctrl+D',GitBranch,open(<Variants/>)],
+    ['手机互传','',Smartphone,open(<LocalTransfer/>)],
     ['分屏参照','F8',PanelRight,()=>{modal(null);showSide('ref')}],
     ['回头改 · 批注','Ctrl+M',SquarePen,open(<MarkDialog/>)],
     ['下次接着写','',Bookmark,open(<MarkDialog kind="下次接着写"/>)],
