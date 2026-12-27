@@ -1,0 +1,81 @@
+.mj-pref {font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mj-pref *, .mj-pref *::before {box-sizing:border-box}
+.mj-pref-pages {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:4px;
+  margin-bottom:16px;padding:4px;background:var(--soft);border-radius:10px
+}
+.mj-pref-pages button,.mj-pref-toggle,.mj-pref-link {
+  background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0
+}
+.mj-pref-pages button,.mj-pref-link,.mj-pref-heading,.mj-pref-keyhead,.mj-pref-goal,
+.mj-pref-row,.mj-pref-keys > div,.mj-pref-actions,.mj-pref-status,.mj-pref-note {
+  display:flex;align-items:center;gap:8px
+}
+.mj-pref-pages button {
+  height:36px;justify-content:center;color:var(--muted);border-radius:7px;
+  transition:background .15s,color .15s
+}
+.mj-pref-pages button:hover,.mj-pref-toggle:hover {color:var(--accent)}
+.mj-pref-pages button[aria-pressed=true] {
+  color:var(--accent);background:var(--bg);box-shadow:0 1px 4px #122a2017;font-weight:600
+}
+.mj-pref-row,.mj-pref-keyhead,.mj-pref-keys > div {justify-content:space-between}
+.mj-pref-row {
+  width:100%;min-height:49px;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);
+  text-align:left;line-height:1.55
+}
+.mj-pref-row small {
+  display:block;margin-top:3px;color:var(--muted);font-size:12px;overflow-wrap:anywhere
+}
+.mj-pref-goal {color:var(--muted);font-size:13px}
+.mj-pref-goal .field {width:94px;height:34px;font:inherit;font-size:14px;text-align:right}
+.mj-pref-switch {
+  display:flex;align-items:center;flex:none;width:36px;height:21px;padding:3px;border-radius:12px;
+  background:color-mix(in srgb,var(--muted) 40%,var(--soft));transition:background .15s
+}
+.mj-pref-switch::before {
+  content:"";width:15px;height:15px;background:#fff;border-radius:50%;
+  box-shadow:0 1px 3px #0002;transition:transform .15s
+}
+.mj-pref-toggle[aria-checked=true] .mj-pref-switch {background:var(--accent)}
+.mj-pref-toggle[aria-checked=true] .mj-pref-switch::before {transform:translateX(15px)}
+.mj-pref-heading {font-size:14px;font-weight:600;margin:20px 0 13px}
+.mj-pref-heading svg,.mj-pref-books svg,.mj-pref-note svg {color:var(--accent);flex:none}
+.mj-pref-keys {display:grid;grid-template-columns:1fr 1fr;gap:9px 44px}
+.mj-pref-keys > div {font-size:13px;color:var(--muted)}
+.mj-pref-keys kbd {
+  color:var(--ink);background:var(--soft);border:1px solid var(--line);
+  padding:1px 7px;border-radius:5px;font:12px/1.55 "Segoe UI",sans-serif
+}
+.mj-pref-keyhead {margin:19px 0 10px;font-weight:500}
+.mj-pref-link {gap:5px;font-size:13px;color:var(--accent)}
+.mj-pref-link:enabled:hover {text-decoration:underline;text-underline-offset:3px}
+.mj-pref-link:disabled {opacity:.55;cursor:default}
+.mj-pref #mj-apikey {width:100%}
+.mj-pref-actions {margin:13px 0 0;gap:10px}
+.mj-pref-actions span {margin-right:auto}
+.mj-pref-remove {margin-left:auto;color:var(--danger)}
+.mj-pref-status {font-size:13px;line-height:1.5;color:var(--accent);margin-top:12px}
+.mj-pref-error,.mj-pref-books p.mj-pref-error {color:var(--danger)}
+.mj-pref-model {border-top:1px solid var(--line);margin-top:19px}
+.mj-pref .mj-pref-model select {min-width:184px}
+.mj-pref-note {
+  align-items:flex-start;gap:10px;color:var(--muted);background:var(--soft);
+  margin-top:18px;padding:12px 14px;font-size:12px;border-radius:8px;line-height:1.8
+}
+.mj-pref-note svg {margin-top:2px}
+.mj-pref-path > div {min-width:0}
+.mj-pref-path small {user-select:text}
+.mj-pref .mj-pref-row .btn {flex:none}
+.mj-pref-choice .select,.mj-pref-choice select {width:100%}
+.mj-pref-books {max-height:min(240px,28vh);overflow:auto;margin-top:10px}
+.mj-pref-books .mj-pref-row {gap:12px;padding:12px 4px}
+.mj-pref-books .mj-pref-row:last-child {border:0}
+.mj-pref-books .mj-pref-row > div {flex:1;min-width:0;overflow-wrap:anywhere}
+.mj-pref-books p {font-size:13px;color:var(--muted);text-align:center;margin:25px 5px}
+@media (max-height:720px) {
+  .mj-pref .mj-pref-row {min-height:41px;padding:8px 0}
+  .mj-pref-pages {margin-bottom:9px}
+  .mj-pref-heading,.mj-pref-keyhead {margin:12px 0 8px}
+  .mj-pref-keys {row-gap:5px}
+}

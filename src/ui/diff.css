@@ -1,0 +1,68 @@
+.df-root {
+  --df-del: color-mix(in srgb, var(--danger) 15%, var(--bg));
+  --df-add: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  min-width:0;
+  min-height:0;
+  height:100%;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  container-type:inline-size;
+  color:var(--ink);
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+.df-tools, .df-stats, .df-switch, .df-all, .df-hints {display:flex;align-items:center}
+.df-tools {gap:13px;padding:3px 2px 11px;flex-wrap:wrap;flex:none}
+.df-stats {gap:14px;margin-right:auto;white-space:nowrap}
+.df-stats strong {font-weight:600;font-size:13px}
+.df-stats span {font-weight:500}
+.df-minus {color:var(--danger)}
+.df-plus {color:var(--accent)}
+.df-switch {gap:2px;background:var(--soft);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.df-switch button {padding:4px 9px;gap:5px;color:var(--muted);border-radius:5px}
+.df-switch button:hover {color:var(--ink)}
+.df-switch button[aria-pressed=true] {color:var(--accent);font-weight:600;background:var(--bg);box-shadow:0 1px 4px #213c3219}
+.df-all {gap:6px;cursor:pointer;color:var(--sub)}
+.df-all input[type=checkbox] {width:14px;height:14px;cursor:pointer}
+.df-frame {min-height:0;flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.df-head, .df-split .df-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.df-head {flex:none;background:var(--soft);font-size:12px;font-weight:600;color:var(--sub);border-bottom:1px solid var(--line)}
+.df-head span {display:flex;align-items:center;gap:8px;padding:8px 14px}
+.df-head span::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--danger)}
+.df-head span:last-child::before {background:var(--accent)}
+.df-scroll {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;overflow-anchor:none}
+.df-scroll:focus-visible {outline:1px solid var(--accent);outline-offset:-1px}
+.df-row {content-visibility:auto;contain-intrinsic-block-size:auto 44px}
+.df-row+.df-row {border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+.df-split .df-row > :last-child, .df-head span:last-child {border-left:1px solid var(--line)}
+.df-cell {display:flex;align-items:baseline;min-width:0;padding:8px 15px 8px 0;color:var(--muted)}
+.df-changed .df-cell, .df-root:has(.df-all input:checked) .df-cell {color:var(--body)}
+.df-line {flex:none;color:var(--light);text-align:right;min-width:26px;padding-left:7px;margin-right:11px;line-height:1;font-size:10.5px;user-select:none}
+.df-words {flex:1;min-width:0;min-height:1.87em;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.87;letter-spacing:.015em;user-select:text;tab-size:4}
+.df-words ins, .df-words del {-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px;padding:2px 1px;line-height:inherit;text-decoration:none}
+.df-words ins {background:var(--df-add);color:color-mix(in srgb,var(--accent) 85%,var(--ink))}
+.df-words del {background:var(--df-del);color:color-mix(in srgb,var(--danger) 85%,var(--ink))}
+.df-inline .df-words del {text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--danger) 75%,transparent)}
+.df-space {font-size:0;line-height:0;white-space:normal}
+.df-space.df-break {white-space:pre-wrap}
+.df-space::before {content:attr(data-symbol);font:600 13px/1.1 monospace;white-space:pre-wrap;user-select:none}
+.df-void {background:repeating-linear-gradient(135deg,var(--soft) 0 4px,transparent 4px 9px)}
+.df-gap {width:100%;padding:6px 12px;gap:14px;color:var(--muted);font-size:11.5px;background:var(--soft)}
+.df-gap::before, .df-gap::after {content:"";width:30px;border-bottom:1px solid var(--line)}
+.df-gap:hover, .df-more:hover {color:var(--accent);background:var(--tint)}
+.df-more {color:var(--muted);background:var(--soft);font-size:13px;line-height:1;border-radius:4px;padding:1px 6px 4px;margin-inline:3px;vertical-align:middle}
+.df-hints {justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 2px 0;color:var(--muted);font-size:11.5px}
+.df-empty {display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;flex:1;color:var(--accent)}
+.df-empty strong {color:var(--sub);font-size:14px;font-weight:500}
+.df-empty button:hover {text-decoration:underline}
+@container (max-width:580px) {
+  .df-tools, .df-stats {gap:9px}
+  .df-switch button {padding-inline:6px}
+  .df-cell {padding-right:10px}
+  .df-line {margin-right:8px;min-width:22px}
+}
+@container (max-width:465px) {
+  .df-switch button svg {display:none}
+  .df-tools {row-gap:5px}
+}

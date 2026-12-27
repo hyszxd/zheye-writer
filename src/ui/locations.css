@@ -1,0 +1,26 @@
+.loc-pane{font-size:13px}
+.loc-intro{color:var(--muted);line-height:1.7;margin:0 0 4px}
+.loc-row{border-bottom:1px solid var(--line);padding:10px 0 14px}
+.loc-head,.loc-path,.loc-actions{display:flex;align-items:center;gap:9px}
+.loc-head>svg{color:var(--accent)}
+.loc-head>strong{font-size:14px;white-space:nowrap}
+.loc-head>span{color:var(--muted);font-size:12px}
+.loc-head .btn{height:29px;padding:0 13px}
+.loc-head .icon{min-width:28px;width:28px;height:28px}
+.loc-path{padding:6px 0 0 26px;color:var(--sub)}
+.loc-path>span,.loc-prev,.loc-warning{min-width:0;overflow-wrap:anywhere;user-select:text}
+.loc-path .mj-pref-link{margin-left:auto;flex:none;font-size:12px}
+.loc-path.loc-changed>span{font-weight:500;color:var(--accent)}
+.loc-prev,.loc-warning{display:block;font-size:12px;color:var(--muted);margin:5px 0 0 26px}
+.loc-warning{color:var(--danger)}
+.loc-actions{margin-top:16px}
+.loc-pane .mj-pref-status{user-select:text;overflow-wrap:anywhere}
+.loc-pane .mj-pref-status svg{flex:none}
+.loc-confirm strong{color:var(--ink);font-size:13px}
+.loc-confirm p{margin:3px 0 0}
+@media(max-height:720px){
+ .loc-row{padding:7px 0 9px}
+ .loc-path{padding-top:3px}
+ .loc-actions{margin-top:10px}
+ .loc-pane .mj-pref-note{padding:8px 10px;font-size:12px}
+}

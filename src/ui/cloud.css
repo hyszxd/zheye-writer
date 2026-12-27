@@ -1,0 +1,45 @@
+.cloud-badge{app-region:no-drag;padding:6px 10px;margin:0 10px 0 -8px;border-radius:7px;color:var(--accent);font-size:12px;gap:6px}
+.cloud-badge:hover{background:var(--soft)}
+.cs-account fieldset{border:none;padding:0;margin:0;min-width:0}
+.cs-modes,.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cs-modes button,.cs-row,.cs-lock label,.cs-choose label,.cs-bottom,.cs-account-bar,.cs-diff-item{display:flex;align-items:center;gap:10px}
+.cs-modes button{padding:14px 15px;justify-content:start;border-radius:11px;text-align:left;border:1px solid var(--line);color:var(--sub)}
+.cs-modes button[aria-pressed=true]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 48%,var(--line));color:var(--accent)}
+.cs-modes button span,.cs-account-bar>div,.cs-book>div,.cs-overview>div{flex:1;min-width:0}
+.cs-modes small,.cs-account-bar small,.cs-overview small,.cs-book small,.cs-diff-item small{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:400}
+.cs-field{display:grid;gap:6px;min-width:0;font-weight:500;margin-top:13px;font-size:13px}
+.cs-field .field,.cs-lock .field{font-weight:400;font-size:13px;padding:8px 11px}
+.cs-field .select{display:flex}
+.cs-lock{border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:185px 1fr;align-items:center;gap:5px 10px;margin:15px 0;padding:10px 14px;background:var(--soft);font-size:13px}
+.cs-lock p{grid-column:1/-1;font-size:12px;line-height:1.75}
+.cs-count{font-size:13px;line-height:1.6;color:var(--sub);margin:13px 0 9px;gap:9px}
+.cs-count small{font-size:12px;color:var(--muted)}
+.cs-count button{color:var(--accent)}
+.cs-choose{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;max-height:116px;overflow:auto}
+.cs-choose label{padding:7px 10px;font-size:13px;cursor:pointer;background:var(--soft);border-radius:7px;min-width:0}
+.cs-choose label:has(:checked){background:var(--tint);color:var(--accent)}
+.cs-choose input,.cs-diff-item input{flex-shrink:0}
+.cs-choose span,.cs-account-bar small,.cs-book b,.cs-picker b,.cs-diff-item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-hint,.cs-feedback{font-size:12px;color:var(--muted);line-height:1.8;margin:9px 0 0;overflow-wrap:anywhere}
+.cs-feedback{padding:9px 12px;background:var(--soft);border-radius:8px}
+.cs-bottom{border-top:1px solid var(--line);padding:14px 0 0;margin:15px 0 0;font-size:13px;position:sticky;bottom:-22px;background:var(--bg);z-index:1;box-shadow:0 9px 0 7px var(--bg)}
+.cs-account-bar{border-radius:12px;background:var(--soft);padding:14px 16px;gap:14px}
+.cs-logo{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--accent);background:var(--tint)}
+.cs-overview{padding:18px 2px 4px;font-size:13px}
+.cs-list{max-height:min(33vh,350px);overflow:auto}
+.cs-book{padding:14px 3px;border-bottom:1px solid var(--line);color:var(--accent);font-size:13px}
+.cs-book b{color:var(--ink)}
+.cs-book .btn{height:31px;padding-inline:10px;font-size:12px}
+.cs-tag{padding:3px 8px;color:var(--accent);background:var(--tint);font-size:12px;border-radius:6px}
+.cs-tag.amber{background:#db912519;color:#b27720}
+.dark .cs-tag.amber{color:#f8c176}
+.cs-question{color:var(--sub);font-size:13px;line-height:1.65}
+.cs-picker .select{flex:none;max-width:56%}
+.cs-review{display:grid;grid-template-columns:minmax(175px,24%) 1fr;gap:17px;height:clamp(235px,calc(82vh - 270px),510px)}
+.cs-review aside{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.cs-diff-item{border-radius:9px;padding:0 9px;gap:9px;color:var(--sub);flex:none}
+.cs-diff-item.sel,.cs-diff-item:hover{background:var(--tint);color:var(--accent)}
+.cs-diff-item button{min-width:0;flex:1;display:block;padding:10px 0;text-align:left;font-size:13px}
+.cs-diff{min-width:0;min-height:0}
+@media(max-height:780px){.cs-lock{margin:9px 0;padding:7px 12px}.cs-modes button{padding:8px 13px}.cs-field{margin-top:8px}.cs-account .cs-bottom{margin:9px 0 0;padding:10px 0 0}.cs-choose{max-height:75px}.cs-review{height:clamp(200px,calc(85vh - 255px),380px)}}
+@media(max-width:1180px){.cloud-badge span{display:none}.cloud-badge{margin:0 4px 0 -10px}.topbar:has(.live) .saveState{font-size:0;padding-inline:6px}.topbar:has(.live) .bookName strong{max-width:15vw}}

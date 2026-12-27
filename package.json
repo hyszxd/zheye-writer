@@ -1,0 +1,37 @@
+{
+  "name": "zheye-writer",
+  "productName": "折页行舟",
+  "version": "1.2.0",
+  "description": "折页行舟 · 中文长篇小说创作",
+  "author": "Zheye",
+  "main": "src/main/index.cjs",
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && node scripts/package.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "docx": "^9.15.0",
+    "jszip": "^3.10.1",
+    "saxes": "^6.0.0"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@electron/packager": "^18.4.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "diff": "^8.0.4",
+    "electron": "45.7.0",
+    "immer": "^10.2.0",
+    "lucide-react": "0.523.0",
+    "playwright-core": "^1.57.0",
+    "png-to-ico": "^2.1.8",
+    "rcedit": "^4.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "vite": "6.4.6"
+  }
+}

@@ -1,0 +1,29 @@
+.vh-title{display:flex;align-items:center;gap:16px}
+.vh-title small{font-size:13px;max-width:55vw;font-weight:400;color:var(--muted);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.vh-root{display:grid;grid-template-columns:clamp(234px,23vw,280px) minmax(0,1fr);gap:20px;height:clamp(285px,calc(85vh - 235px),550px)}
+.vh-root aside,.vh-root main{height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+.vh-tabs{display:flex;background:var(--soft);border-radius:8px;padding:3px;gap:4px;height:38px}
+.vh-tabs button{flex:1;border-radius:6px;font-size:13px;color:var(--muted)}
+.vh-tabs .selected{background:var(--bg);color:var(--accent);box-shadow:0 1px 4px #132d2314;font-weight:600}
+.vh-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.vh-list>button{display:block;overflow:hidden;width:100%;border-radius:8px;text-align:left;padding:11px 12px}
+.vh-list>button:hover{background:var(--soft)}
+.vh-list>button.selected,.vh-field.selected{background:var(--tint);color:var(--accent)}
+.vh-list>button.future:not(.selected){opacity:.63}
+.vh-list button div{display:flex;align-items:center;gap:5px}
+.vh-list button b{font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.vh-list button small{color:var(--muted);font-size:11px;margin-left:auto}
+.vh-list button em{font-size:10px;line-height:1.65;background:var(--accent);color:var(--bg);font-style:normal;border-radius:5px;padding:0 5px}
+.vh-list button span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;color:var(--sub);margin-top:4px}
+.vh-name,.vh-h{display:flex;align-items:center;gap:8px;flex:none}
+.vh-name input{height:36px}
+.vh-h{height:38px;font-size:13px}
+.vh-h strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vh-h .select{max-width:35%;min-width:102px}
+.vh-field{padding:5px 9px;border-radius:6px;font-size:12px;color:var(--muted)}
+.vh-compare{min-height:0;flex:1}
+.vh-detail{font-size:13px;color:var(--sub);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:none}
+@media(max-height:730px){.vh-detail{display:none}}
+.vh-foot{font-size:12px;line-height:1.8;color:var(--muted);margin:15px 0 -6px}
+.histOpen{font-size:13px;color:var(--sub)}
+@media(max-height:690px){.vh-foot{margin-top:7px}.vh-root{height:calc(85vh - 220px)}}

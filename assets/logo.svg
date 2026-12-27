@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+<defs><linearGradient id="jade" x2=".75" y2="1"><stop stop-color="#33937e"/><stop offset="1" stop-color="#11483f"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#jade)"/>
+<path d="M10 54C24 33 36 30 54 9 32 10 21 17 17 30l7-3-9 8-1 9z" fill="#fffaeb"/>
+<path d="M19 46 49 19 45 32 34 34 42 36Q36 46 19 46Z" fill="#b1e2cb"/>
+<circle cx="48.3" cy="48" r="4.5" fill="#f2bb7d"/></svg>
