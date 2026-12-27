@@ -60,4 +60,10 @@ npm run dist
 
 ## 许可说明
 
-第三方组件按各自的上游许可提供，详见 [THIRD_PARTY_NOTICES.txt](./THIRD_PARTY_NOTICES.txt) 和发行包随附的许可文件。当前仓库未为本项目自有代码另行指定开源许可证。
+折页行舟的自有程序代码采用 [GNU 通用公共许可证第 3 版](./LICENSE)（仅第 3 版，`GPL-3.0-only`）。本授权也适用于 [v1.2.0](https://github.com/hyszxd/zheye-writer/tree/v1.2.0) 中相同的自有程序代码及其 Windows 发行版。原始版本标签和压缩包保持不变。
+
+你可以运行、研究、修改、分发本程序，也可以收费。分发受 GPL 覆盖的版本时，请保留相关声明、附带许可证，并按许可证要求向接收者提供对应源码和构建脚本。程序按现状提供，在适用法律允许的范围内不提供担保。作者使用本软件独立创作的小说不因使用本软件而适用 GPL。
+
+原始 v1.2.0 压缩包未内附本项目的 GPL 全文，转发该版本时请一并提供 [许可证全文](./LICENSE) 和 [对应源码及构建脚本](https://github.com/hyszxd/zheye-writer/archive/refs/tags/v1.2.0.zip)。从当前代码打包时，项目许可证会随程序另存为 `COPYING.txt`。
+
+第三方组件按各自的上游许可提供。Windows 程序目录中的 `LICENSE` 属于 Electron，另见 `LICENSES.chromium.html` 和 [第三方软件声明](./THIRD_PARTY_NOTICES.txt)。

@@ -15,6 +15,8 @@ async function build(){
     win32metadata:{ProductName:'折页行舟',FileDescription:'折页行舟 · 小说创作',CompanyName:'Zheye'}
   })
   fs.copyFileSync('使用说明.txt',path.join(result[0],'使用说明.txt'))
+  // LICENSE in the Windows distribution belongs to Electron.
+  fs.copyFileSync('LICENSE',path.join(result[0],'COPYING.txt'))
   fs.copyFileSync('THIRD_PARTY_NOTICES.txt',path.join(result[0],'THIRD_PARTY_NOTICES.txt'))
   console.log(result)
 }
